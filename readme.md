@@ -2,6 +2,8 @@
 
 An AI-powered vehicle health monitoring platform that predicts vehicle issues before they happen.
 
+🌐 **Live Demo:** https://autovital-ten.vercel.app/
+
 Built using **React.js**, **FastAPI**, **Firebase**, and **Machine Learning**.
 
 ---
@@ -56,7 +58,7 @@ Built using **React.js**, **FastAPI**, **Firebase**, and **Machine Learning**.
 
 # 📂 Project Structure
 
-```
+```text
 AUTOVITAL
 │
 ├── frontend
@@ -91,8 +93,6 @@ Move into the project
 cd AUTOVITAL
 ```
 
----
-
 ## Frontend
 
 ```bash
@@ -102,8 +102,6 @@ npm install
 
 npm run dev
 ```
-
----
 
 ## Backend
 
@@ -118,6 +116,14 @@ pip install -r requirements.txt
 
 python -m uvicorn app:app --reload
 ```
+
+---
+
+# 🌐 Live Website
+
+**AutoVital is live at:**
+
+https://autovital-ten.vercel.app/
 
 ---
 
@@ -162,7 +168,7 @@ using a trained **Random Forest Classifier**.
 
 ---
 
-# Future Improvements
+# 🚀 Future Improvements
 
 - OBD-II Integration
 - GPS Tracking
@@ -175,15 +181,16 @@ using a trained **Random Forest Classifier**.
 
 ---
 
-# Author
+# 👨‍💻 Author
 
-**Sambhav Thakur**
-
+**Sambhav Thakur**  
 AI & Machine Learning Student
 
-GitHub:
+🌐 **Live Website:** https://autovital-ten.vercel.app/
+
+GitHub:  
 https://github.com/sambhav824
 
 ---
 
-⭐ If you like this project, don't forget to star the repository.
+⭐ If you like this project, don't forget to star the repository!
