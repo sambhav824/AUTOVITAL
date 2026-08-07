@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
+const API_BASE = import.meta.env.VITE_API_URL || "https://autovital.onrender.com";
+
 export function useSimulatedTelemetry() {
   const [metrics, setMetrics] = useState({
     engineTemperature: 0,
@@ -17,21 +19,17 @@ export function useSimulatedTelemetry() {
     lastServiceDate: "2026-07-01",
     recommendations: [],
   });
-
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchVehicleData() {
       try {
-        const response = await fetch("http://127.0.0.1:8000/vehicle");
-
+        const response = await fetch(`${API_BASE}/vehicle`);
         if (!response.ok) {
           throw new Error("Backend unavailable");
         }
-
         const data = await response.json();
-
         setMetrics((prev) => ({
           ...prev,
           engineTemperature: data.engine_temperature,
@@ -48,7 +46,6 @@ export function useSimulatedTelemetry() {
           remainingRange: data.remaining_range ?? prev.remainingRange,
           recommendations: data.recommendations ?? [],
         }));
-
         setHistory((prev) => [
           ...prev.slice(-6),
           {
@@ -60,7 +57,6 @@ export function useSimulatedTelemetry() {
             healthTrend: data.health_score,
           },
         ]);
-
         setLoading(false);
       } catch (err) {
         console.error("Error fetching vehicle data:", err);
@@ -68,9 +64,7 @@ export function useSimulatedTelemetry() {
     }
 
     fetchVehicleData();
-
     const interval = setInterval(fetchVehicleData, 3000);
-
     return () => clearInterval(interval);
   }, []);
 
@@ -78,9 +72,7 @@ export function useSimulatedTelemetry() {
     () => ({
       vehicleStatusTone:
         metrics.status === "Healthy" ? "success" : "warning",
-
       confidence: 96,
-
       riskLevel:
         metrics.healthScore >= 90
           ? "Low"
